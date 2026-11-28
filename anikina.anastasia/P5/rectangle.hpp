@@ -14,13 +14,13 @@ namespace anikina
 
   public:
     Rectangle(double width, double height, const point_t & pos);
-    Rectangle(const point_t & leftBottom, const point_t & rightTop);
+    Rectangle(const point_t & left_bottom, const point_t & right_top);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & newPos) override;
+    void move(const point_t & new_pos) override;
     void move(double dx, double dy) override;
-    void scale(double scaleCoefficient) override;
+    void scale(double scale_coefficient) override;
   };
 }
 

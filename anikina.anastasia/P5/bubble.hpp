@@ -8,18 +8,18 @@ namespace anikina
   class Bubble: public Shape
   {
   private:
-    point_t circleCenter_;
+    point_t circle_center_;
     double radius_;
     point_t pos_;
 
   public:
-    Bubble(const point_t & circleCenter, double radius, const point_t & pos);
+    Bubble(const point_t & circle_center, double radius, const point_t & pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & newPos) override;
+    void move(const point_t & new_pos) override;
     void move(double dx, double dy) override;
-    void scale(double scaleCoefficient) override;
+    void scale(double scale_coefficient) override;
   };
 }
 

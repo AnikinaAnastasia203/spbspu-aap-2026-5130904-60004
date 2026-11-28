@@ -5,12 +5,13 @@
 
 namespace anikina
 {
-  Ring::Ring(const point_t & pos, double outerRadius, double innerRadius):
+  Ring::Ring(const point_t & pos, double outer_radius, double inner_radius):
     pos_(pos),
-    outerRadius_(outerRadius),
-    innerRadius_(innerRadius)
+    outer_radius_(outer_radius),
+    inner_radius_(inner_radius)
   {
-    if (innerRadius_ <= 0.0 || outerRadius_ <= innerRadius_) {
+    if (inner_radius_ <= 0.0 || outer_radius_ <= inner_radius_)
+    {
       throw std::invalid_argument("Ring: radii must satisfy 0 < inner < outer");
     }
   }
@@ -18,17 +19,18 @@ namespace anikina
   double Ring::getArea() const
   {
     const double pi = std::acos(-1.0);
-    return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
+    return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
   }
 
   rectangle_t Ring::getFrameRect() const
   {
-    return {2.0 * outerRadius_, 2.0 * outerRadius_, pos_};
+    const double diameter = 2 * outer_radius_;
+    return {diameter, diameter, pos_};
   }
 
-  void Ring::move(const point_t & newPos)
+  void Ring::move(const point_t & new_pos)
   {
-    pos_ = newPos;
+    pos_ = new_pos;
   }
 
   void Ring::move(double dx, double dy)
@@ -37,12 +39,13 @@ namespace anikina
     pos_.y += dy;
   }
 
-  void Ring::scale(double scaleCoefficient)
+  void Ring::scale(double scale_coefficient)
   {
-    if (scaleCoefficient <= 0.0) {
+    if (scale_coefficient <= 0.0)
+    {
       throw std::invalid_argument("Ring: scale coefficient must be positive");
     }
-    outerRadius_ *= scaleCoefficient;
-    innerRadius_ *= scaleCoefficient;
+    outer_radius_ *= scale_coefficient;
+    inner_radius_ *= scale_coefficient;
   }
 }

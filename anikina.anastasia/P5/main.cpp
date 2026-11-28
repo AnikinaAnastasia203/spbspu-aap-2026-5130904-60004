@@ -11,27 +11,29 @@
 
 namespace anikina
 {
-  void scaleRelativeTo(Shape & shape, const point_t & scalePoint, double scaleCoefficient)
+  void scaleRelativeTo(Shape & shape, const point_t & scale_point, double scale_coefficient)
   {
-    const point_t centerBefore = shape.getFrameRect().pos;
-    shape.move(scalePoint);
-    const point_t centerAfter = shape.getFrameRect().pos;
-    const double dx = centerBefore.x - centerAfter.x;
-    const double dy = centerBefore.y - centerAfter.y;
-    shape.scale(scaleCoefficient);
-    shape.move(dx * scaleCoefficient, dy * scaleCoefficient);
+    const point_t center_before = shape.getFrameRect().pos;
+    shape.move(scale_point);
+    const point_t center_after = shape.getFrameRect().pos;
+    const double dx = center_before.x - center_after.x;
+    const double dy = center_before.y - center_after.y;
+    shape.scale(scale_coefficient);
+    shape.move(dx * scale_coefficient, dy * scale_coefficient);
   }
 
-  void scaleAll(Shape ** shapes, std::size_t count, const point_t & scalePoint, double scaleCoefficient)
+  void scaleAll(Shape ** shapes, std::size_t count, const point_t & scale_point, double scale_coefficient)
   {
-    for (std::size_t i = 0; i < count; ++i) {
-      scaleRelativeTo(*shapes[i], scalePoint, scaleCoefficient);
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      scaleRelativeTo(*shapes[i], scale_point, scale_coefficient);
     }
   }
 
   void deleteShapes(Shape ** shapes, std::size_t count)
   {
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       delete shapes[i];
     }
   }
@@ -44,44 +46,50 @@ namespace anikina
 
   rectangle_t getTotalFrame(Shape ** shapes, std::size_t count)
   {
-    rectangle_t first = shapes[0]->getFrameRect();
-    double left = first.pos.x - first.width / 2.0;
-    double right = first.pos.x + first.width / 2.0;
-    double bottom = first.pos.y - first.height / 2.0;
-    double top = first.pos.y + first.height / 2.0;
-    for (std::size_t i = 1; i < count; ++i) {
-      rectangle_t frame = shapes[i]->getFrameRect();
-      double frameLeft = frame.pos.x - frame.width / 2.0;
-      double frameRight = frame.pos.x + frame.width / 2.0;
-      double frameBottom = frame.pos.y - frame.height / 2.0;
-      double frameTop = frame.pos.y + frame.height / 2.0;
-      if (frameLeft < left) {
-        left = frameLeft;
+    const rectangle_t first = shapes[0]->getFrameRect();
+    double left = first.pos.x - first.width / 2;
+    double right = first.pos.x + first.width / 2;
+    double bottom = first.pos.y - first.height / 2;
+    double top = first.pos.y + first.height / 2;
+    for (std::size_t i = 1; i < count; ++i)
+    {
+      const rectangle_t frame = shapes[i]->getFrameRect();
+      const double frame_left = frame.pos.x - frame.width / 2;
+      const double frame_right = frame.pos.x + frame.width / 2;
+      const double frame_bottom = frame.pos.y - frame.height / 2;
+      const double frame_top = frame.pos.y + frame.height / 2;
+      if (frame_left < left)
+      {
+        left = frame_left;
       }
-      if (frameRight > right) {
-        right = frameRight;
+      if (frame_right > right)
+      {
+        right = frame_right;
       }
-      if (frameBottom < bottom) {
-        bottom = frameBottom;
+      if (frame_bottom < bottom)
+      {
+        bottom = frame_bottom;
       }
-      if (frameTop > top) {
-        top = frameTop;
+      if (frame_top > top)
+      {
+        top = frame_top;
       }
     }
-    return {right - left, top - bottom, {(left + right) / 2.0, (bottom + top) / 2.0}};
+    return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
   }
 
   void printInfo(Shape ** shapes, std::size_t count)
   {
-    double totalArea = 0.0;
-    for (std::size_t i = 0; i < count; ++i) {
-      double area = shapes[i]->getArea();
-      totalArea += area;
+    double total_area = 0.0;
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      const double area = shapes[i]->getArea();
+      total_area += area;
       std::cout << "Shape " << i + 1 << ": area " << area << "; frame: ";
       printFrame(shapes[i]->getFrameRect());
       std::cout << "\n";
     }
-    std::cout << "Total area: " << totalArea << "\n";
+    std::cout << "Total area: " << total_area << "\n";
     std::cout << "Total frame: ";
     printFrame(getTotalFrame(shapes, count));
     std::cout << "\n";
@@ -95,27 +103,44 @@ int main()
   const std::size_t count = 4;
   Shape * shapes[count] = {};
 
-  try {
-    shapes[0] = new Rectangle(4.0, 2.0, point_t{1.0, 1.0});
-    shapes[1] = new Rectangle(point_t{-3.0, -2.0}, point_t{-1.0, 1.0});
-    shapes[2] = new Bubble(point_t{5.0, 5.0}, 2.0, point_t{5.5, 4.5});
-    shapes[3] = new Ring(point_t{-4.0, 4.0}, 3.0, 1.0);
+  try
+  {
+    const double rectangle_width = 4.0;
+    const double rectangle_height = 2.0;
+    const double corner_left = -3.0;
+    const double corner_bottom = -2.0;
+    const double bubble_center = 5.0;
+    const double bubble_radius = 2.0;
+    const double bubble_pos_x = 5.5;
+    const double bubble_pos_y = 4.5;
+    const double ring_pos_x = -4.0;
+    const double ring_pos_y = 4.0;
+    const double ring_outer_radius = 3.0;
+    const double ring_inner_radius = 1.0;
+
+    shapes[0] = new Rectangle(rectangle_width, rectangle_height, point_t{1.0, 1.0});
+    shapes[1] = new Rectangle(point_t{corner_left, corner_bottom}, point_t{-1.0, 1.0});
+    shapes[2] = new Bubble(point_t{bubble_center, bubble_center}, bubble_radius, point_t{bubble_pos_x, bubble_pos_y});
+    shapes[3] = new Ring(point_t{ring_pos_x, ring_pos_y}, ring_outer_radius, ring_inner_radius);
 
     std::cout << "Before scaling:\n";
     printInfo(shapes, count);
 
-    point_t scalePoint{0.0, 0.0};
-    double scaleCoefficient = 0.0;
+    point_t scale_point{0.0, 0.0};
+    double scale_coefficient = 0.0;
     std::cout << "Enter scaling point (x y) and scale coefficient:\n";
-    if (!(std::cin >> scalePoint.x >> scalePoint.y >> scaleCoefficient)) {
+    if (!(std::cin >> scale_point.x >> scale_point.y >> scale_coefficient))
+    {
       throw std::invalid_argument("invalid input");
     }
 
-    scaleAll(shapes, count, scalePoint, scaleCoefficient);
+    scaleAll(shapes, count, scale_point, scale_coefficient);
 
     std::cout << "After scaling:\n";
     printInfo(shapes, count);
-  } catch (const std::exception & e) {
+  }
+  catch (const std::exception & e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     deleteShapes(shapes, count);
     return 1;

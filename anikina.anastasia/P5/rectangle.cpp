@@ -9,17 +9,19 @@ namespace anikina
     height_(height),
     pos_(pos)
   {
-    if (width_ <= 0.0 || height_ <= 0.0) {
+    if (width_ <= 0.0 || height_ <= 0.0)
+    {
       throw std::invalid_argument("Rectangle: width and height must be positive");
     }
   }
 
-  Rectangle::Rectangle(const point_t & leftBottom, const point_t & rightTop):
-    width_(rightTop.x - leftBottom.x),
-    height_(rightTop.y - leftBottom.y),
-    pos_{(leftBottom.x + rightTop.x) / 2.0, (leftBottom.y + rightTop.y) / 2.0}
+  Rectangle::Rectangle(const point_t & left_bottom, const point_t & right_top):
+    width_(right_top.x - left_bottom.x),
+    height_(right_top.y - left_bottom.y),
+    pos_{left_bottom.x + width_ / 2, left_bottom.y + height_ / 2}
   {
-    if (width_ <= 0.0 || height_ <= 0.0) {
+    if (width_ <= 0.0 || height_ <= 0.0)
+    {
       throw std::invalid_argument("Rectangle: corners do not form a valid rectangle");
     }
   }
@@ -34,9 +36,9 @@ namespace anikina
     return {width_, height_, pos_};
   }
 
-  void Rectangle::move(const point_t & newPos)
+  void Rectangle::move(const point_t & new_pos)
   {
-    pos_ = newPos;
+    pos_ = new_pos;
   }
 
   void Rectangle::move(double dx, double dy)
@@ -45,13 +47,13 @@ namespace anikina
     pos_.y += dy;
   }
 
-  void Rectangle::scale(double scaleCoefficient)
+  void Rectangle::scale(double scale_coefficient)
   {
-    if (scaleCoefficient <= 0.0) {
+    if (scale_coefficient <= 0.0)
+    {
       throw std::invalid_argument("Rectangle: scale coefficient must be positive");
     }
-    width_ *= scaleCoefficient;
-    height_ *= scaleCoefficient;
+    width_ *= scale_coefficient;
+    height_ *= scale_coefficient;
   }
 }
-

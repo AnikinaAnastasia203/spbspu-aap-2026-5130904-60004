@@ -5,18 +5,20 @@
 
 namespace anikina
 {
-  Bubble::Bubble(const point_t & circleCenter, double radius, const point_t & pos):
-    circleCenter_(circleCenter),
+  Bubble::Bubble(const point_t & circle_center, double radius, const point_t & pos):
+    circle_center_(circle_center),
     radius_(radius),
     pos_(pos)
   {
-    if (radius_ <= 0.0) {
+    if (radius_ <= 0.0)
+    {
       throw std::invalid_argument("Bubble: radius must be positive");
     }
-    const double dx = pos_.x - circleCenter_.x;
-    const double dy = pos_.y - circleCenter_.y;
-    const double distanceSquared = dx * dx + dy * dy;
-    if (distanceSquared <= 0.0 || distanceSquared >= radius_ * radius_) {
+    const double dx = pos_.x - circle_center_.x;
+    const double dy = pos_.y - circle_center_.y;
+    const double distance_squared = dx * dx + dy * dy;
+    if (distance_squared <= 0.0 || distance_squared >= radius_ * radius_)
+    {
       throw std::invalid_argument("Bubble: center must be inside the circle and differ from its center");
     }
   }
@@ -29,29 +31,31 @@ namespace anikina
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, circleCenter_};
+    const double diameter = 2 * radius_;
+    return {diameter, diameter, circle_center_};
   }
 
-  void Bubble::move(const point_t & newPos)
+  void Bubble::move(const point_t & new_pos)
   {
-    move(newPos.x - pos_.x, newPos.y - pos_.y);
+    move(new_pos.x - pos_.x, new_pos.y - pos_.y);
   }
 
   void Bubble::move(double dx, double dy)
   {
     pos_.x += dx;
     pos_.y += dy;
-    circleCenter_.x += dx;
-    circleCenter_.y += dy;
+    circle_center_.x += dx;
+    circle_center_.y += dy;
   }
 
-  void Bubble::scale(double scaleCoefficient)
+  void Bubble::scale(double scale_coefficient)
   {
-    if (scaleCoefficient <= 0.0) {
+    if (scale_coefficient <= 0.0)
+    {
       throw std::invalid_argument("Bubble: scale coefficient must be positive");
     }
-    circleCenter_.x = pos_.x + (circleCenter_.x - pos_.x) * scaleCoefficient;
-    circleCenter_.y = pos_.y + (circleCenter_.y - pos_.y) * scaleCoefficient;
-    radius_ *= scaleCoefficient;
+    circle_center_.x = pos_.x + (circle_center_.x - pos_.x) * scale_coefficient;
+    circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * scale_coefficient;
+    radius_ *= scale_coefficient;
   }
 }
