@@ -5,7 +5,6 @@
 
 namespace pelipenko
 {
-
   class Polygon: public Shape
   {
   public:
@@ -22,6 +21,7 @@ namespace pelipenko
     void move(const point_t &pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape *clone() const override;
 
     void swap(Polygon &other) noexcept;
 
@@ -30,7 +30,6 @@ namespace pelipenko
     point_t *vertices_;
     int size_;
   };
-
 }
 
 #endif
