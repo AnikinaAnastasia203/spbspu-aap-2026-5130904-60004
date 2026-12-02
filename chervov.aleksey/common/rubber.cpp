@@ -58,3 +58,8 @@ void chervov::Rubber::scale(double factor)
   offset_.x *= factor;
   offset_.y *= factor;
 }
+
+chervov::Shape *chervov::Rubber::clone() const
+{
+  return new Rubber(*this);
+}

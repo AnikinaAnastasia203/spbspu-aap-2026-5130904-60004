@@ -45,3 +45,8 @@ void chervov::Ellipse::scale(double factor)
   radius_x_ *= factor;
   radius_y_ *= factor;
 }
+
+chervov::Shape *chervov::Ellipse::clone() const
+{
+  return new Ellipse(*this);
+}

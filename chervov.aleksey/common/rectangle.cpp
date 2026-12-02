@@ -45,3 +45,8 @@ void chervov::Rectangle::scale(double factor)
   rect_.width *= factor;
   rect_.height *= factor;
 }
+
+chervov::Shape *chervov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
