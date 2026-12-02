@@ -100,15 +100,13 @@ int main()
 {
   using namespace anikina;
 
-  const std::size_t count = 4;
+  const std::size_t count = 3;
   Shape * shapes[count] = {};
 
   try
   {
     const double rectangle_width = 4.0;
     const double rectangle_height = 2.0;
-    const double corner_left = -3.0;
-    const double corner_bottom = -2.0;
     const double bubble_center = 5.0;
     const double bubble_radius = 2.0;
     const double bubble_pos_x = 5.5;
@@ -119,9 +117,8 @@ int main()
     const double ring_inner_radius = 1.0;
 
     shapes[0] = new Rectangle(rectangle_width, rectangle_height, point_t{1.0, 1.0});
-    shapes[1] = new Rectangle(point_t{corner_left, corner_bottom}, point_t{-1.0, 1.0});
-    shapes[2] = new Bubble(point_t{bubble_center, bubble_center}, bubble_radius, point_t{bubble_pos_x, bubble_pos_y});
-    shapes[3] = new Ring(point_t{ring_pos_x, ring_pos_y}, ring_outer_radius, ring_inner_radius);
+    shapes[1] = new Bubble(point_t{bubble_center, bubble_center}, bubble_radius, point_t{bubble_pos_x, bubble_pos_y});
+    shapes[2] = new Ring(point_t{ring_pos_x, ring_pos_y}, ring_outer_radius, ring_inner_radius);
 
     std::cout << "Before scaling:\n";
     printInfo(shapes, count);

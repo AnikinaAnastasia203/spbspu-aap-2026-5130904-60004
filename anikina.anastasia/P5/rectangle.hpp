@@ -14,7 +14,6 @@ namespace anikina
 
   public:
     Rectangle(double width, double height, const point_t & pos);
-    Rectangle(const point_t & left_bottom, const point_t & right_top);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

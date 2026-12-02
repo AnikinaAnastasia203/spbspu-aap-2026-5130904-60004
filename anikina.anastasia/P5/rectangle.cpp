@@ -15,17 +15,6 @@ namespace anikina
     }
   }
 
-  Rectangle::Rectangle(const point_t & left_bottom, const point_t & right_top):
-    width_(right_top.x - left_bottom.x),
-    height_(right_top.y - left_bottom.y),
-    pos_{left_bottom.x + width_ / 2, left_bottom.y + height_ / 2}
-  {
-    if (width_ <= 0.0 || height_ <= 0.0)
-    {
-      throw std::invalid_argument("Rectangle: corners do not form a valid rectangle");
-    }
-  }
-
   double Rectangle::getArea() const
   {
     return width_ * height_;
