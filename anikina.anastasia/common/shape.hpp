@@ -3,10 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace anikina
-{
-  class Shape
-  {
+namespace anikina {
+  class Shape {
   public:
     virtual ~Shape() = default;
 

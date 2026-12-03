@@ -8,7 +8,7 @@
 
 namespace anikina
 {
-  void scaleAll(CompositeShape & shapes, const point_t & scale_point, double scale_coefficient)
+  void scaleAll(CompositeShape &shapes, const point_t &scale_point, double scale_coefficient)
   {
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
@@ -16,7 +16,7 @@ namespace anikina
     }
   }
 
-  rectangle_t getTotalFrame(const CompositeShape & shapes)
+  rectangle_t getTotalFrame(const CompositeShape &shapes)
   {
     rectangle_t total = shapes.first().getFrameRect();
 
@@ -28,7 +28,7 @@ namespace anikina
     return total;
   }
 
-  void printInfo(const CompositeShape & shapes)
+  void printInfo(const CompositeShape &shapes)
   {
     if (shapes.empty())
     {
@@ -49,7 +49,7 @@ namespace anikina
     std::cout << "\n";
   }
 
-  void demonstrateSpecialMethods(const CompositeShape & original)
+  void demonstrateSpecialMethods(const CompositeShape &original)
   {
     CompositeShape copy(original);
 
@@ -67,10 +67,11 @@ namespace anikina
     CompositeShape move_assigned;
     move_assigned = std::move(moved);
 
-    std::cout << "Move assignment: target size " << move_assigned.size() << ", source is empty: " << moved.empty() << "\n";
+    std::cout << "Move assignment: target size " << move_assigned.size() << ", source is empty: " << moved.empty()
+              << "\n";
   }
 
-  void demonstrateRemoval(const CompositeShape & original)
+  void demonstrateRemoval(const CompositeShape &original)
   {
     CompositeShape work(original);
 
@@ -98,7 +99,7 @@ namespace anikina
     {
       work.at(0);
     }
-    catch (const std::out_of_range & error)
+    catch (const std::out_of_range &error)
     {
       std::cout << "Expected error: " << error.what() << "\n";
     }

@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace anikina
-{
-  class Rectangle : public Shape
-  {
+namespace anikina {
+  class Rectangle: public Shape {
   private:
     double width_;
     double height_;

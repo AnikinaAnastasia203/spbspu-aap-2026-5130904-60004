@@ -4,8 +4,10 @@
 
 namespace anikina
 {
-  Bubble::Bubble(const point_t & circle_center, double radius, const point_t & pos)
-    : circle_center_(circle_center), radius_(radius), pos_(pos)
+  Bubble::Bubble(const point_t & circle_center, double radius, const point_t & pos):
+    circle_center_(circle_center),
+    radius_(radius),
+    pos_(pos)
   {
     if (radius_ <= 0.0)
     {

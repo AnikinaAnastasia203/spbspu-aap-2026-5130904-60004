@@ -4,8 +4,10 @@
 
 namespace anikina
 {
-  Ring::Ring(const point_t & pos, double outer_radius, double inner_radius)
-    : pos_(pos), outer_radius_(outer_radius), inner_radius_(inner_radius)
+  Ring::Ring(const point_t & pos, double outer_radius, double inner_radius):
+    pos_(pos),
+    outer_radius_(outer_radius),
+    inner_radius_(inner_radius)
   {
     if (inner_radius_ <= 0.0 || outer_radius_ <= inner_radius_)
     {
