@@ -1,7 +1,7 @@
 #ifndef FUNCTIONS_HPP
 #define FUNCTIONS_HPP
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 #include "composite-shape.hpp"
 
 namespace anikina

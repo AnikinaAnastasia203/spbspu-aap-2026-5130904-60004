@@ -8,7 +8,7 @@
 #include "rectangle.hpp"
 #include "ring.hpp"
 #include "shape.hpp"
-#include "shape-utils.hpp"
+#include "../common/shape-utils.hpp"
 
 namespace anikina
 {

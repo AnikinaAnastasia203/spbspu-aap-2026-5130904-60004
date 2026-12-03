@@ -2,19 +2,17 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 #include "bubble.hpp"
 #include "composite-shape.hpp"
 #include "functions.hpp"
 #include "rectangle.hpp"
 #include "ring.hpp"
 
-int main()
-{
+int main() {
   using namespace anikina;
 
-  try
-  {
+  try {
     const double rectangle_width = 4.0;
     const double rectangle_height = 2.0;
     const double second_width = 2.0;
@@ -31,13 +29,18 @@ int main()
     const point_t second_rectangle_pos{-2.0, -0.5};
 
     CompositeShape shapes;
-    shapes.append(Rectangle(rectangle_width, rectangle_height, first_rectangle_pos));
-    shapes.append(Bubble(point_t{bubble_center, bubble_center}, bubble_radius, point_t{bubble_pos_x, bubble_pos_y}));
-    shapes.preappend(Ring(point_t{ring_pos_x, ring_pos_y}, ring_outer_radius, ring_inner_radius));
+    shapes.append(
+        Rectangle(rectangle_width, rectangle_height, first_rectangle_pos));
+    shapes.append(Bubble(point_t{bubble_center, bubble_center}, bubble_radius,
+                         point_t{bubble_pos_x, bubble_pos_y}));
+    shapes.preappend(Ring(point_t{ring_pos_x, ring_pos_y}, ring_outer_radius,
+                          ring_inner_radius));
     shapes.add(2, Rectangle(second_width, second_height, second_rectangle_pos));
 
-    std::cout << "Composite shape size: " << shapes.size() << ", empty: " << shapes.empty() << "\n";
-    std::cout << "First shape area: " << shapes.first().getArea() << ", last shape area: " << shapes.last().getArea() << "\n";
+    std::cout << "Composite shape size: " << shapes.size()
+              << ", empty: " << shapes.empty() << "\n";
+    std::cout << "First shape area: " << shapes.first().getArea()
+              << ", last shape area: " << shapes.last().getArea() << "\n";
     std::cout << "Shape at(1) area: " << shapes.at(1).getArea() << "\n";
 
     demonstrateSpecialMethods(shapes);
@@ -49,8 +52,7 @@ int main()
     point_t scale_point{0.0, 0.0};
     double scale_coefficient = 0.0;
     std::cout << "Enter scaling point (x y) and scale coefficient:\n";
-    if (!(std::cin >> scale_point.x >> scale_point.y >> scale_coefficient))
-    {
+    if (!(std::cin >> scale_point.x >> scale_point.y >> scale_coefficient)) {
       throw std::invalid_argument("invalid input");
     }
 
@@ -58,19 +60,13 @@ int main()
 
     std::cout << "After scaling:\n";
     printInfo(shapes);
-  }
-  catch (const std::invalid_argument & e)
-  {
+  } catch (const std::invalid_argument &e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
-  }
-  catch (const std::out_of_range & e)
-  {
+  } catch (const std::out_of_range &e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 2;
-  }
-  catch (const std::exception & e)
-  {
+  } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 3;
   }
