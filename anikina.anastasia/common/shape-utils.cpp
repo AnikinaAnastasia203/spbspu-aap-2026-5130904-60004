@@ -6,7 +6,7 @@
 
 namespace anikina
 {
-  void scaleRelativeTo(Shape & shape, const point_t & scale_point, double scale_coefficient)
+  void scaleRelativeTo(Shape &shape, const point_t &scale_point, double scale_coefficient)
   {
     if (!(scale_coefficient > 0.0))
     {
@@ -21,7 +21,7 @@ namespace anikina
     shape.move(dx * scale_coefficient, dy * scale_coefficient);
   }
 
-  rectangle_t unionFrame(const rectangle_t & first, const rectangle_t & second)
+  rectangle_t unionFrame(const rectangle_t &first, const rectangle_t &second)
   {
     const double left = std::min(first.pos.x - first.width / 2, second.pos.x - second.width / 2);
     const double right = std::max(first.pos.x + first.width / 2, second.pos.x + second.width / 2);
@@ -30,13 +30,13 @@ namespace anikina
     return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
   }
 
-  void printFrame(std::ostream & out, const rectangle_t & frame)
+  void printFrame(std::ostream &out, const rectangle_t &frame)
   {
     out << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
     out << "width " << frame.width << ", height " << frame.height;
   }
 
-  void printShapeInfo(std::ostream & out, std::size_t number, const Shape & shape)
+  void printShapeInfo(std::ostream &out, std::size_t number, const Shape &shape)
   {
     out << "Shape " << number << ": area " << shape.getArea() << "; frame: ";
     printFrame(out, shape.getFrameRect());

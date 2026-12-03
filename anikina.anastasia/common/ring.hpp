@@ -5,7 +5,7 @@
 
 namespace anikina
 {
-  class Ring: public Shape
+  class Ring : public Shape
   {
   private:
     point_t pos_;
@@ -13,14 +13,14 @@ namespace anikina
     double inner_radius_;
 
   public:
-    Ring(const point_t & pos, double outer_radius, double inner_radius);
+    Ring(const point_t &pos, double outer_radius, double inner_radius);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & new_pos) override;
+    void move(const point_t &new_pos) override;
     void move(double dx, double dy) override;
     void scale(double scale_coefficient) override;
-    Shape * clone() const override;
+    Shape *clone() const override;
   };
 }
 

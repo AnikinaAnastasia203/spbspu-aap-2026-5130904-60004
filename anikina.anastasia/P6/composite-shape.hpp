@@ -9,10 +9,6 @@ namespace anikina
 {
   class CompositeShape
   {
-  private:
-    Shape ** shapes_;
-    std::size_t size_;
-
   public:
     CompositeShape();
     CompositeShape(const CompositeShape & other);
@@ -44,6 +40,10 @@ namespace anikina
     bool empty() const noexcept;
 
     void swap(CompositeShape & other) noexcept;
+
+  private:
+    Shape ** shapes_;
+    std::size_t size_;
   };
 }
 

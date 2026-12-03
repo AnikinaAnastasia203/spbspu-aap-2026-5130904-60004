@@ -6,14 +6,17 @@
 
 namespace anikina
 {
-  void scaleAll(CompositeShape & shapes, const point_t & scale_point, double scale_coefficient);
+  void scaleAll(
+      CompositeShape &shapes,
+      const point_t &scale_point,
+      double scale_coefficient);
 
-  rectangle_t getTotalFrame(const CompositeShape & shapes);
+  rectangle_t getTotalFrame(const CompositeShape &shapes);
 
-  void printInfo(const CompositeShape & shapes);
+  void printInfo(const CompositeShape &shapes);
 
-  void demonstrateSpecialMethods(const CompositeShape & original);
-  void demonstrateRemoval(const CompositeShape & original);
+  void demonstrateSpecialMethods(const CompositeShape &original);
+  void demonstrateRemoval(const CompositeShape &original);
 }
 
 #endif

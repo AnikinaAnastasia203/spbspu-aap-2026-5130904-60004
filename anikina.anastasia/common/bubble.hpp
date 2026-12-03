@@ -5,7 +5,7 @@
 
 namespace anikina
 {
-  class Bubble: public Shape
+  class Bubble : public Shape
   {
   private:
     point_t circle_center_;
@@ -13,14 +13,14 @@ namespace anikina
     point_t pos_;
 
   public:
-    Bubble(const point_t & circle_center, double radius, const point_t & pos);
+    Bubble(const point_t &circle_center, double radius, const point_t &pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & new_pos) override;
+    void move(const point_t &new_pos) override;
     void move(double dx, double dy) override;
     void scale(double scale_coefficient) override;
-    Shape * clone() const override;
+    Shape *clone() const override;
   };
 }
 

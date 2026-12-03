@@ -1,3 +1,4 @@
+
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
@@ -5,7 +6,7 @@
 
 namespace anikina
 {
-  class Rectangle: public Shape
+  class Rectangle : public Shape
   {
   private:
     double width_;
@@ -13,14 +14,14 @@ namespace anikina
     point_t pos_;
 
   public:
-    Rectangle(double width, double height, const point_t & pos);
+    Rectangle(double width, double height, const point_t &pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & new_pos) override;
+    void move(const point_t &new_pos) override;
     void move(double dx, double dy) override;
     void scale(double scale_coefficient) override;
-    Shape * clone() const override;
+    Shape *clone() const override;
   };
 }
 

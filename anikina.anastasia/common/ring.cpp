@@ -1,3 +1,4 @@
+
 #include "ring.hpp"
 
 #include <cmath>
@@ -5,7 +6,7 @@
 
 namespace anikina
 {
-  Ring::Ring(const point_t & pos, double outer_radius, double inner_radius):
+  Ring::Ring(const point_t &pos, double outer_radius, double inner_radius):
     pos_(pos),
     outer_radius_(outer_radius),
     inner_radius_(inner_radius)
@@ -28,7 +29,7 @@ namespace anikina
     return {diameter, diameter, pos_};
   }
 
-  void Ring::move(const point_t & new_pos)
+  void Ring::move(const point_t &new_pos)
   {
     pos_ = new_pos;
   }
@@ -45,11 +46,12 @@ namespace anikina
     {
       throw std::invalid_argument("Ring: scale coefficient must be positive");
     }
+
     outer_radius_ *= scale_coefficient;
     inner_radius_ *= scale_coefficient;
   }
 
-  Shape * Ring::clone() const
+  Shape *Ring::clone() const
   {
     return new Ring(*this);
   }
