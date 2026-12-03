@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace anikina
-{
-  class Bubble : public Shape
-  {
+namespace anikina {
+  class Bubble: public Shape {
   private:
     point_t circle_center_;
     double radius_;

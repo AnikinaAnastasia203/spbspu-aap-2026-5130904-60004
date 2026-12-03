@@ -4,12 +4,8 @@
 #include "../common/base-types.hpp"
 #include "composite-shape.hpp"
 
-namespace anikina
-{
-  void scaleAll(
-      CompositeShape &shapes,
-      const point_t &scale_point,
-      double scale_coefficient);
+namespace anikina {
+  void scaleAll(CompositeShape &shapes, const point_t &scale_point, double scale_coefficient);
 
   rectangle_t getTotalFrame(const CompositeShape &shapes);
 

@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace anikina
-{
-  class Ring : public Shape
-  {
+namespace anikina {
+  class Ring: public Shape {
   private:
     point_t pos_;
     double outer_radius_;
