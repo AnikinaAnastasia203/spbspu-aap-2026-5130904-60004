@@ -4,8 +4,7 @@
 
 namespace anikina
 {
-  class Ring
-    : public Shape
+  class Ring: public Shape
   {
   private:
     point_t pos_;
