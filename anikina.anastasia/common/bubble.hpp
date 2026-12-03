@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace anikina {
-  class Bubble: public Shape {
+namespace anikina
+{
+  class Bubble : public Shape
+  {
   private:
     point_t circle_center_;
     double radius_;
@@ -20,6 +22,6 @@ namespace anikina {
     void scale(double scale_coefficient) override;
     Shape *clone() const override;
   };
-} // namespace anikina
+}
 
 #endif
