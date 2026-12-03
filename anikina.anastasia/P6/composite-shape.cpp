@@ -7,7 +7,7 @@ namespace anikina
 {
   namespace
   {
-    void destroy(Shape **shapes, std::size_t count) noexcept
+    void destroy(Shape ** shapes, std::size_t count) noexcept
     {
       for (std::size_t i = 0; i < count; ++i)
       {
@@ -17,21 +17,17 @@ namespace anikina
     }
   }
 
-  CompositeShape::CompositeShape():
-    shapes_(nullptr),
-    size_(0)
+  CompositeShape::CompositeShape() : shapes_(nullptr), size_(0)
   {}
 
-  CompositeShape::CompositeShape(const CompositeShape &other):
-    shapes_(nullptr),
-    size_(0)
+  CompositeShape::CompositeShape(const CompositeShape & other) : shapes_(nullptr), size_(0)
   {
     if (other.size_ == 0)
     {
       return;
     }
 
-    Shape **const copy = new Shape *[other.size_];
+    Shape ** const copy = new Shape *[other.size_];
     std::size_t created = 0;
 
     try
@@ -51,15 +47,13 @@ namespace anikina
     size_ = other.size_;
   }
 
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
-    shapes_(other.shapes_),
-    size_(other.size_)
+  CompositeShape::CompositeShape(CompositeShape && other) noexcept : shapes_(other.shapes_), size_(other.size_)
   {
     other.shapes_ = nullptr;
     other.size_ = 0;
   }
 
-  CompositeShape &CompositeShape::operator=(const CompositeShape &other)
+  CompositeShape & CompositeShape::operator=(const CompositeShape & other)
   {
     if (this != &other)
     {
@@ -69,7 +63,7 @@ namespace anikina
     return *this;
   }
 
-  CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
+  CompositeShape & CompositeShape::operator=(CompositeShape && other) noexcept
   {
     if (this != &other)
     {
@@ -84,25 +78,25 @@ namespace anikina
     clear();
   }
 
-  void CompositeShape::preappend(const Shape &shape)
+  void CompositeShape::preappend(const Shape & shape)
   {
     add(0, shape);
   }
 
-  void CompositeShape::append(const Shape &shape)
+  void CompositeShape::append(const Shape & shape)
   {
     add(size_, shape);
   }
 
-  void CompositeShape::add(std::size_t index, const Shape &shape)
+  void CompositeShape::add(std::size_t index, const Shape & shape)
   {
     if (index > size_)
     {
       throw std::out_of_range("CompositeShape::add: index is out of range");
     }
 
-    Shape *const new_shape = shape.clone();
-    Shape **new_shapes = nullptr;
+    Shape * const new_shape = shape.clone();
+    Shape ** new_shapes = nullptr;
 
     try
     {
@@ -131,17 +125,17 @@ namespace anikina
     ++size_;
   }
 
-  Shape &CompositeShape::first()
+  Shape & CompositeShape::first()
   {
     return at(0);
   }
 
-  const Shape &CompositeShape::first() const
+  const Shape & CompositeShape::first() const
   {
     return at(0);
   }
 
-  Shape &CompositeShape::last()
+  Shape & CompositeShape::last()
   {
     if (size_ == 0)
     {
@@ -150,7 +144,7 @@ namespace anikina
     return *shapes_[size_ - 1];
   }
 
-  const Shape &CompositeShape::last() const
+  const Shape & CompositeShape::last() const
   {
     if (size_ == 0)
     {
@@ -159,7 +153,7 @@ namespace anikina
     return *shapes_[size_ - 1];
   }
 
-  Shape &CompositeShape::at(std::size_t index)
+  Shape & CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -168,7 +162,7 @@ namespace anikina
     return *shapes_[index];
   }
 
-  const Shape &CompositeShape::at(std::size_t index) const
+  const Shape & CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -177,12 +171,12 @@ namespace anikina
     return *shapes_[index];
   }
 
-  Shape &CompositeShape::get(std::size_t index)
+  Shape & CompositeShape::get(std::size_t index)
   {
     return *shapes_[index];
   }
 
-  const Shape &CompositeShape::get(std::size_t index) const
+  const Shape & CompositeShape::get(std::size_t index) const
   {
     return *shapes_[index];
   }
@@ -245,7 +239,7 @@ namespace anikina
     return size_ == 0;
   }
 
-  void CompositeShape::swap(CompositeShape &other) noexcept
+  void CompositeShape::swap(CompositeShape & other) noexcept
   {
     std::swap(shapes_, other.shapes_);
     std::swap(size_, other.size_);

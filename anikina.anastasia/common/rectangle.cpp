@@ -1,13 +1,9 @@
 #include "rectangle.hpp"
-
 #include <stdexcept>
 
 namespace anikina
 {
-  Rectangle::Rectangle(double width, double height, const point_t &pos):
-    width_(width),
-    height_(height),
-    pos_(pos)
+  Rectangle::Rectangle(double width, double height, const point_t & pos) : width_(width), height_(height), pos_(pos)
   {
     if (width_ <= 0.0 || height_ <= 0.0)
     {
@@ -25,7 +21,7 @@ namespace anikina
     return {width_, height_, pos_};
   }
 
-  void Rectangle::move(const point_t &new_pos)
+  void Rectangle::move(const point_t & new_pos)
   {
     pos_ = new_pos;
   }
@@ -47,7 +43,7 @@ namespace anikina
     height_ *= scale_coefficient;
   }
 
-  Shape *Rectangle::clone() const
+  Shape * Rectangle::clone() const
   {
     return new Rectangle(*this);
   }

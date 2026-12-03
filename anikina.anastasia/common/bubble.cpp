@@ -1,14 +1,11 @@
 #include "bubble.hpp"
-
 #include <cmath>
 #include <stdexcept>
 
 namespace anikina
 {
-  Bubble::Bubble(const point_t &circle_center, double radius, const point_t &pos):
-    circle_center_(circle_center),
-    radius_(radius),
-    pos_(pos)
+  Bubble::Bubble(const point_t & circle_center, double radius, const point_t & pos)
+    : circle_center_(circle_center), radius_(radius), pos_(pos)
   {
     if (radius_ <= 0.0)
     {
@@ -37,7 +34,7 @@ namespace anikina
     return {diameter, diameter, circle_center_};
   }
 
-  void Bubble::move(const point_t &new_pos)
+  void Bubble::move(const point_t & new_pos)
   {
     move(new_pos.x - pos_.x, new_pos.y - pos_.y);
   }
@@ -62,7 +59,7 @@ namespace anikina
     radius_ *= scale_coefficient;
   }
 
-  Shape *Bubble::clone() const
+  Shape * Bubble::clone() const
   {
     return new Bubble(*this);
   }

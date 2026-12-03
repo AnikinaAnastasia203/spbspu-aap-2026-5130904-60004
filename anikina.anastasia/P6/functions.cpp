@@ -1,5 +1,4 @@
 #include "functions.hpp"
-
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
@@ -7,34 +6,39 @@
 
 #include "../common/shape-utils.hpp"
 
-namespace anikina {
-  void scaleAll(CompositeShape &shapes, const point_t &scale_point, double scale_coefficient)
+namespace anikina
+{
+  void scaleAll(CompositeShape & shapes, const point_t & scale_point, double scale_coefficient)
   {
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
       scaleRelativeTo(shapes.get(i), scale_point, scale_coefficient);
     }
   }
 
-  rectangle_t getTotalFrame(const CompositeShape &shapes)
+  rectangle_t getTotalFrame(const CompositeShape & shapes)
   {
     rectangle_t total = shapes.first().getFrameRect();
 
-    for (std::size_t i = 1; i < shapes.size(); ++i) {
+    for (std::size_t i = 1; i < shapes.size(); ++i)
+    {
       total = unionFrame(total, shapes.get(i).getFrameRect());
     }
 
     return total;
   }
 
-  void printInfo(const CompositeShape &shapes)
+  void printInfo(const CompositeShape & shapes)
   {
-    if (shapes.empty()) {
+    if (shapes.empty())
+    {
       std::cout << "No shapes\n";
       return;
     }
 
     double total_area = 0.0;
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
       total_area += shapes.get(i).getArea();
       printShapeInfo(std::cout, i + 1, shapes.get(i));
     }
@@ -45,7 +49,7 @@ namespace anikina {
     std::cout << "\n";
   }
 
-  void demonstrateSpecialMethods(const CompositeShape &original)
+  void demonstrateSpecialMethods(const CompositeShape & original)
   {
     CompositeShape copy(original);
 
@@ -63,11 +67,10 @@ namespace anikina {
     CompositeShape move_assigned;
     move_assigned = std::move(moved);
 
-    std::cout << "Move assignment: target size " << move_assigned.size() << ", source is empty: " << moved.empty()
-              << "\n";
+    std::cout << "Move assignment: target size " << move_assigned.size() << ", source is empty: " << moved.empty() << "\n";
   }
 
-  void demonstrateRemoval(const CompositeShape &original)
+  void demonstrateRemoval(const CompositeShape & original)
   {
     CompositeShape work(original);
 
@@ -91,9 +94,12 @@ namespace anikina {
 
     std::cout << "After clear: size " << work.size() << ", empty: " << work.empty() << "\n";
 
-    try {
+    try
+    {
       work.at(0);
-    } catch (const std::out_of_range &error) {
+    }
+    catch (const std::out_of_range & error)
+    {
       std::cout << "Expected error: " << error.what() << "\n";
     }
   }

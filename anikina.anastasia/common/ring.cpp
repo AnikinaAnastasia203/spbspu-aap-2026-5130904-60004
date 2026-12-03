@@ -1,15 +1,10 @@
-
 #include "ring.hpp"
-
 #include <cmath>
 #include <stdexcept>
 
 namespace anikina
 {
-  Ring::Ring(const point_t &pos, double outer_radius, double inner_radius):
-    pos_(pos),
-    outer_radius_(outer_radius),
-    inner_radius_(inner_radius)
+  Ring::Ring(const point_t & pos, double outer_radius, double inner_radius) : pos_(pos), outer_radius_(outer_radius), inner_radius_(inner_radius)
   {
     if (inner_radius_ <= 0.0 || outer_radius_ <= inner_radius_)
     {
@@ -29,7 +24,7 @@ namespace anikina
     return {diameter, diameter, pos_};
   }
 
-  void Ring::move(const point_t &new_pos)
+  void Ring::move(const point_t & new_pos)
   {
     pos_ = new_pos;
   }
@@ -51,7 +46,7 @@ namespace anikina
     inner_radius_ *= scale_coefficient;
   }
 
-  Shape *Ring::clone() const
+  Shape * Ring::clone() const
   {
     return new Ring(*this);
   }
