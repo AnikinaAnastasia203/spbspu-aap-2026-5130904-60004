@@ -40,12 +40,12 @@ namespace anikina
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       total_area += shapes.get(i).getArea();
-      printShapeInfo(std::cout, i + 1, shapes.get(i));
+      printShapeInfo(i + 1, shapes.get(i));
     }
 
     std::cout << "Total area: " << total_area << "\n";
     std::cout << "Total frame: ";
-    printFrame(std::cout, getTotalFrame(shapes));
+    printFrame(getTotalFrame(shapes));
     std::cout << "\n";
   }
 

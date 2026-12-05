@@ -1,6 +1,6 @@
 #include "shape-utils.hpp"
 #include <algorithm>
-#include <ostream>
+#include <iostream>
 #include <stdexcept>
 
 namespace anikina
@@ -30,16 +30,16 @@ namespace anikina
     return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
   }
 
-  void printFrame(std::ostream & out, const rectangle_t & frame)
+  void printFrame(const rectangle_t & frame)
   {
-    out << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
-    out << "width " << frame.width << ", height " << frame.height;
+    std::cout << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
+    std::cout << "width " << frame.width << ", height " << frame.height;
   }
 
-  void printShapeInfo(std::ostream & out, std::size_t number, const Shape & shape)
+  void printShapeInfo(std::size_t number, const Shape & shape)
   {
-    out << "Shape " << number << ": area " << shape.getArea() << "; frame: ";
-    printFrame(out, shape.getFrameRect());
-    out << "\n";
+    std::cout << "Shape " << number << ": area " << shape.getArea() << "; frame: ";
+    printFrame(shape.getFrameRect());
+    std::cout << "\n";
   }
 }
