@@ -45,7 +45,7 @@ namespace anikina
 
     std::cout << "Total area: " << total_area << "\n";
     std::cout << "Total frame: ";
-    printFrame(getTotalFrame(shapes));
+    printFrameInfo(getTotalFrame(shapes));
     std::cout << "\n";
   }
 

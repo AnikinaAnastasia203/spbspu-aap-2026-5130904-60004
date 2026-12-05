@@ -30,7 +30,7 @@ namespace anikina
     return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
   }
 
-  void printFrame(const rectangle_t & frame)
+  void printFrameInfo(const rectangle_t & frame)
   {
     std::cout << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
     std::cout << "width " << frame.width << ", height " << frame.height;
@@ -39,7 +39,7 @@ namespace anikina
   void printShapeInfo(std::size_t number, const Shape & shape)
   {
     std::cout << "Shape " << number << ": area " << shape.getArea() << "; frame: ";
-    printFrame(shape.getFrameRect());
+    printFrameInfo(shape.getFrameRect());
     std::cout << "\n";
   }
 }
